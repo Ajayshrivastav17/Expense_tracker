@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy Policy — Spendly{% endblock %}
+
+{% block content %}
+
+<section class="legal-page">
+    <div class="legal-inner">
+
+        <div class="legal-header">
+            <div class="hero-badge">Legal</div>
+            <h1 class="legal-title">Privacy Policy</h1>
+            <p class="legal-meta">Last updated: August 2026</p>
+        </div>
+
+        <div class="legal-body">
+
+            <div class="legal-section">
+                <h2>1. Introduction</h2>
+                <p>
+                    Your privacy matters to us. This Privacy Policy explains what information Spendly collects,
+                    how we use it, and the choices you have regarding your data. By using the Service, you agree
+                    to the practices described in this policy.
+                </p>
+            </div>
+
+            <div class="legal-section">
+                <h2>2. Data We Collect</h2>
+                <p>We collect only the data you provide directly to us, which may include:</p>
+                <ul>
+                    <li><strong>Account information</strong> — your name, email address, and password (stored as a secure hash).</li>
+                    <li><strong>Expense records</strong> — amounts, categories, dates, and optional descriptions you enter.</li>
+                    <li><strong>Usage data</strong> — pages visited and actions taken within the app, used solely to improve the Service.</li>
+                </ul>
+                <p>
+                    We do not collect payment information, location data, or any sensitive personal data beyond
+                    what is listed above.
+                </p>
+            </div>
+
+            <div class="legal-section">
+                <h2>3. How We Use Your Data</h2>
+                <p>We use the data we collect to:</p>
+                <ul>
+                    <li>Provide and operate the Spendly expense tracking Service.</li>
+                    <li>Authenticate your account and keep it secure.</li>
+                    <li>Display your own expense history and summaries back to you.</li>
+                    <li>Diagnose technical problems and improve app performance.</li>
+                </ul>
+                <p>
+                    We do not use your data for advertising, and we do not build profiles to share with
+                    or sell to any third party.
+                </p>
+            </div>
+
+            <div class="legal-section">
+                <h2>4. Data Storage &amp; Security</h2>
+                <p>
+                    Your data is stored on secured servers. Passwords are never stored in plain text —
+                    they are hashed using industry-standard algorithms before being saved. We apply
+                    reasonable technical and organisational measures to protect your data against
+                    unauthorised access, loss, or alteration.
+                </p>
+                <p>
+                    While we take security seriously, no system is completely infallible. We encourage
+                    you to use a strong, unique password for your Spendly account.
+                </p>
+            </div>
+
+            <div class="legal-section">
+                <h2>5. Data Retention</h2>
+                <p>
+                    We retain your account and expense data for as long as your account is active.
+                    If you request deletion of your account, we will permanently remove your personal
+                    data within 30 days, except where we are required by law to retain it longer.
+                </p>
+            </div>
+
+            <div class="legal-section">
+                <h2>6. Third-Party Services</h2>
+                <p>
+                    Spendly does not integrate with third-party analytics, advertising, or tracking
+                    services. We use Google Fonts to load typefaces — this means your browser makes
+                    a request to Google's servers when loading the app. Please refer to
+                    <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">
+                        Google's Privacy Policy
+                    </a>
+                    for details on how they handle font-loading requests.
+                </p>
+            </div>
+
+            <div class="legal-section">
+                <h2>7. Your Rights</h2>
+                <p>You have the right to:</p>
+                <ul>
+                    <li>Access the personal data we hold about you.</li>
+                    <li>Correct inaccurate data associated with your account.</li>
+                    <li>Request deletion of your account and all associated data.</li>
+                    <li>Object to or restrict processing of your data.</li>
+                </ul>
+                <p>
+                    To exercise any of these rights, contact us using the details in the section below.
+                </p>
+            </div>
+
+            <div class="legal-section">
+                <h2>8. Changes to This Policy</h2>
+                <p>
+                    We may update this Privacy Policy from time to time. When we do, we will revise
+                    the "Last updated" date at the top of this page. We encourage you to review this
+                    policy periodically. Continued use of the Service after any changes constitutes
+                    your acceptance of the updated policy.
+                </p>
+            </div>
+
+            <div class="legal-section">
+                <h2>9. Contact Us</h2>
+                <p>
+                    If you have any questions, concerns, or requests regarding this Privacy Policy or
+                    your personal data, please reach out to us at
+                    <a href="mailto:privacy@spendly.app">privacy@spendly.app</a>.
+                </p>
+            </div>
+
+        </div><!-- /.legal-body -->
+
+        <div class="legal-footer-nav">
+            <a href="{{ url_for('landing') }}" class="btn-ghost">&larr; Back to home</a>
+        </div>
+
+    </div><!-- /.legal-inner -->
+</section>
+
+{% endblock %}
