@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Terms and Conditions — Spendly{% endblock %}
+
+{% block content %}
+
+<section class="legal-page">
+    <div class="legal-inner">
+
+        <div class="legal-header">
+            <div class="hero-badge">Legal</div>
+            <h1 class="legal-title">Terms and Conditions</h1>
+            <p class="legal-meta">Last updated: August 2026</p>
+        </div>
+
+        <div class="legal-body">
+
+            <div class="legal-section">
+                <h2>1. Acceptance of Terms</h2>
+                <p>
+                    By accessing or using Spendly ("the Service"), you agree to be bound by these Terms and Conditions.
+                    If you do not agree to any part of these terms, you may not use the Service.
+                </p>
+            </div>
+
+            <div class="legal-section">
+                <h2>2. Description of Service</h2>
+                <p>
+                    Spendly is a personal finance tracking application that allows registered users to log, categorise,
+                    and review their expenses. The Service is provided for personal, non-commercial use only.
+                </p>
+            </div>
+
+            <div class="legal-section">
+                <h2>3. User Accounts</h2>
+                <p>
+                    You must create an account to use most features of Spendly. You are responsible for maintaining the
+                    confidentiality of your account credentials and for all activities that occur under your account.
+                    You agree to notify us immediately of any unauthorised use of your account.
+                </p>
+            </div>
+
+            <div class="legal-section">
+                <h2>4. User Data</h2>
+                <p>
+                    All expense data you enter is associated with your account and stored securely. You retain ownership
+                    of your data. You may request deletion of your account and associated data at any time by contacting
+                    us. We do not sell or share your personal financial data with third parties.
+                </p>
+            </div>
+
+            <div class="legal-section">
+                <h2>5. Acceptable Use</h2>
+                <p>You agree not to:</p>
+                <ul>
+                    <li>Use the Service for any unlawful purpose.</li>
+                    <li>Attempt to gain unauthorised access to any part of the Service or its related systems.</li>
+                    <li>Introduce malicious code, bots, or automated scripts that disrupt the Service.</li>
+                    <li>Impersonate another person or entity.</li>
+                </ul>
+            </div>
+
+            <div class="legal-section">
+                <h2>6. Intellectual Property</h2>
+                <p>
+                    All content, branding, and software comprising the Service — including the Spendly name, logo, and
+                    design — are the intellectual property of Spendly and may not be reproduced or redistributed without
+                    prior written permission.
+                </p>
+            </div>
+
+            <div class="legal-section">
+                <h2>7. Disclaimer of Warranties</h2>
+                <p>
+                    The Service is provided on an "as is" and "as available" basis without warranties of any kind,
+                    either express or implied. Spendly does not warrant that the Service will be uninterrupted,
+                    error-free, or free of viruses or other harmful components.
+                </p>
+            </div>
+
+            <div class="legal-section">
+                <h2>8. Limitation of Liability</h2>
+                <p>
+                    To the fullest extent permitted by law, Spendly shall not be liable for any indirect, incidental,
+                    special, or consequential damages arising from your use of, or inability to use, the Service —
+                    including loss of data or financial decisions made based on information displayed in the app.
+                </p>
+            </div>
+
+            <div class="legal-section">
+                <h2>9. Changes to Terms</h2>
+                <p>
+                    We reserve the right to modify these Terms at any time. When we do, we will update the "Last
+                    updated" date above. Continued use of the Service after changes are posted constitutes your
+                    acceptance of the revised Terms.
+                </p>
+            </div>
+
+            <div class="legal-section">
+                <h2>10. Contact</h2>
+                <p>
+                    If you have any questions about these Terms and Conditions, please contact us at
+                    <a href="mailto:support@spendly.app">support@spendly.app</a>.
+                </p>
+            </div>
+
+        </div><!-- /.legal-body -->
+
+        <div class="legal-footer-nav">
+            <a href="{{ url_for('landing') }}" class="btn-ghost">&larr; Back to home</a>
+        </div>
+
+    </div><!-- /.legal-inner -->
+</section>
+
+{% endblock %}
