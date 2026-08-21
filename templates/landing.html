@@ -32,7 +32,7 @@
         <!-- CTAs -->
         <div class="hero-v2-actions">
             <a href="{{ url_for('register') }}" class="btn-hero">Create free account</a>
-            <a href="#" class="btn-hero">See how it works</a>
+            <a href="#" class="btn-hero" id="howItWorks">See how it works</a>
         </div>
 
         <!-- Mock Dashboard -->
@@ -117,5 +117,64 @@
     </div>
 </section>
 
+<!-- ── Video modal ──────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="videoModal" role="dialog" aria-modal="true" aria-label="How Spendly works">
+    <div class="modal-box">
+        <button class="modal-close" id="modalClose" aria-label="Close video">&times;</button>
+        <div class="modal-video-wrap">
+            <iframe
+                id="modalIframe"
+                src=""
+                data-src="https://www.youtube.com/embed/dQw4w9WgXcQ?enablejsapi=1"
+                title="How Spendly works"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+
 {% endblock %}
 
+{% block scripts %}
+<script>
+(function () {
+    var trigger  = document.getElementById('howItWorks');
+    var modal    = document.getElementById('videoModal');
+    var closeBtn = document.getElementById('modalClose');
+    var iframe   = document.getElementById('modalIframe');
+
+    function openModal() {
+        iframe.src = iframe.dataset.src;          /* load video only on open */
+        modal.classList.add('modal--open');
+        document.body.style.overflow = 'hidden';  /* lock page scroll */
+    }
+
+    function closeModal() {
+        modal.classList.remove('modal--open');
+        iframe.src = '';                           /* clear src → stops playback */
+        document.body.style.overflow = '';
+    }
+
+    trigger.addEventListener('click', function (e) {
+        e.preventDefault();
+        openModal();
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+
+    /* Click on the dark backdrop (not the box itself) */
+    modal.addEventListener('click', function (e) {
+        if (e.target === modal) { closeModal(); }
+    });
+
+    /* Escape key */
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('modal--open')) {
+            closeModal();
+        }
+    });
+}());
+</script>
+{% endblock %}
