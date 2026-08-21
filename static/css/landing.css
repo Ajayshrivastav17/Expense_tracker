@@ -1,0 +1,236 @@
+/* ------------------------------------------------------------------ */
+/* landing.css — Hero v2 styles only                                   */
+/* Does NOT touch any other section of the page.                       */
+/* ------------------------------------------------------------------ */
+
+/* ── Section wrapper ─────────────────────────────────────────────── */
+
+.hero-v2 {
+    background: #ffffff;
+    padding: 4.5rem 2rem 5rem;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-v2-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ── Badge ────────────────────────────────────────────────────────── */
+
+.hero-v2-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #e6f4ea;
+    color: #1e7d34;
+    border: 1px solid #c3e6cb;
+    padding: 0.4rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    margin-bottom: 2rem;
+}
+
+.hero-v2-badge-dot {
+    width: 7px;
+    height: 7px;
+    background: #2ea04c;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* ── Heading ──────────────────────────────────────────────────────── */
+
+.hero-v2-title {
+    font-family: var(--font-body);
+    font-size: clamp(2.6rem, 5.5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 1.4rem;
+}
+
+.hero-v2-title-accent {
+    display: block;
+    color: #1e7d34;
+}
+
+/* ── Subtitle ─────────────────────────────────────────────────────── */
+
+.hero-v2-subtitle {
+    font-size: 1.05rem;
+    color: var(--ink-muted);
+    line-height: 1.75;
+    max-width: 540px;
+    margin-bottom: 2.4rem;
+}
+
+/* ── CTA Buttons ──────────────────────────────────────────────────── */
+
+.hero-v2-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3.5rem;
+}
+
+.btn-hero {
+    display: inline-block;
+    background: var(--ink);
+    color: #ffffff;
+    padding: 0.85rem 1.9rem;
+    border-radius: 12px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+}
+
+.btn-hero:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+}
+
+/* ── Mock Dashboard shell ─────────────────────────────────────────── */
+
+.mock-dash {
+    width: 100%;
+    max-width: 700px;
+    background: #f0f0ef;
+    border: 1px solid #e0dfdc;
+    border-radius: 18px;
+    padding: 1.1rem 1.1rem 1.25rem;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.07);
+}
+
+/* Traffic lights */
+.mock-dash-lights {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 1rem;
+    padding-left: 0.2rem;
+}
+
+.dash-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: block;
+}
+
+.dash-dot--red    { background: #ff5f57; }
+.dash-dot--yellow { background: #ffbd2e; }
+.dash-dot--green  { background: #28c840; }
+
+/* ── Stat cards ───────────────────────────────────────────────────── */
+
+.mock-dash-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.65rem;
+    margin-bottom: 0.65rem;
+}
+
+.mock-stat {
+    background: #ffffff;
+    border: 1px solid #e8e6e1;
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.mock-stat__label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #9a9a96;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.mock-stat__value {
+    font-family: var(--font-body);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+}
+
+.mock-stat__delta {
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+.mock-stat__delta--red   { color: #d73a49; }
+.mock-stat__delta--green { color: #1e7d34; }
+.mock-stat__delta--muted { color: #9a9a96; }
+
+/* ── Category bars ────────────────────────────────────────────────── */
+
+.mock-dash-cats {
+    background: #ffffff;
+    border: 1px solid #e8e6e1;
+    border-radius: 10px;
+    padding: 1.1rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+}
+
+.mock-cat-row {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    align-items: center;
+    gap: 1rem;
+}
+
+.mock-cat-row__label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #555550;
+    text-align: left;
+}
+
+.mock-cat-row__track {
+    height: 10px;
+    background: #e8e6e1;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.mock-cat-row__bar {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.mock-cat-row__bar--orange { background: #f5a623; }
+.mock-cat-row__bar--blue   { background: #4a7cdc; }
+.mock-cat-row__bar--purple { background: #9b59b6; }
+
+/* ── Responsive ───────────────────────────────────────────────────── */
+
+@media (max-width: 600px) {
+    .hero-v2 { padding: 3rem 1.25rem 3.5rem; }
+
+    .hero-v2-title { font-size: 2.1rem; }
+
+    .mock-dash-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .mock-cat-row { grid-template-columns: 48px 1fr; }
+}
