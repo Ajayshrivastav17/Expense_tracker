@@ -1,0 +1,146 @@
+﻿{% extends "base.html" %}
+
+{% block title %}My Profile — Spendly{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
+{# ------------------------------------------------------------------ #}
+{# Override navbar: show logged-in state #}
+{# ------------------------------------------------------------------ #}
+{% block nav_links %}
+<div class="nav-user">
+    <span class="nav-user-name">Hi, {{ user.name.split()[0] }}</span>
+    <a href="{{ url_for('logout') }}" class="nav-logout">Log out</a>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+
+    {# Page heading #}
+    <div class="profile-header">
+        <h1 class="profile-header-title">Your Profile</h1>
+        <p class="profile-header-sub">An overview of your account and spending.</p>
+    </div>
+
+    <div class="profile-layout">
+
+        {# ============================================================ #}
+        {# Section 1 — User info card #}
+        {# ============================================================ #}
+        <aside class="user-card" aria-label="User information">
+            <div class="user-avatar" aria-hidden="true">{{ user.initials }}</div>
+            <p class="user-name">{{ user.name }}</p>
+            <p class="user-email">{{ user.email }}</p>
+            <hr class="user-divider">
+            <p class="user-since-label">Member since</p>
+            <p class="user-since-value">{{ user.member_since }}</p>
+        </aside>
+
+        {# ============================================================ #}
+        {# Right-hand column #}
+        {# ============================================================ #}
+        <div class="profile-main">
+
+            {# -------------------------------------------------------- #}
+            {# Section 2 — Summary stats #}
+            {# -------------------------------------------------------- #}
+            <section class="profile-section" aria-labelledby="stats-heading">
+                <h2 class="section-title" id="stats-heading">Summary</h2>
+                <div class="stats-row">
+                    <div class="stat-tile">
+                        <span class="stat-label">Total Spent</span>
+                        <span class="stat-value stat-value--accent">{{ stats.total_spent }}</span>
+                    </div>
+                    <div class="stat-tile">
+                        <span class="stat-label">Transactions</span>
+                        <span class="stat-value">{{ stats.transaction_count }}</span>
+                    </div>
+                    <div class="stat-tile">
+                        <span class="stat-label">Top Category</span>
+                        <span class="stat-value" style="font-size: 1.1rem;">{{ stats.top_category }}</span>
+                    </div>
+                </div>
+            </section>
+
+            {# -------------------------------------------------------- #}
+            {# Section 3 — Transaction history #}
+            {# -------------------------------------------------------- #}
+            <section class="profile-section" aria-labelledby="tx-heading">
+                <h2 class="section-title" id="tx-heading">Recent Transactions</h2>
+                <table class="tx-table" id="transaction-history">
+                    <thead>
+                        <tr>
+                            <th scope="col">Date</th>
+                            <th scope="col">Description</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for tx in transactions %}
+                        <tr>
+                            <td class="tx-date">{{ tx.date }}</td>
+                            <td class="tx-desc">{{ tx.description }}</td>
+                            <td>
+                                {# Map category name to a CSS slug for the badge class #}
+                                {% if tx.category == "Food & Dining" %}
+                                <span class="badge badge--food">{{ tx.category }}</span>
+                                {% elif tx.category == "Shopping" %}
+                                <span class="badge badge--shopping">{{ tx.category }}</span>
+                                {% elif tx.category == "Transport" %}
+                                <span class="badge badge--transport">{{ tx.category }}</span>
+                                {% elif tx.category == "Utilities" %}
+                                <span class="badge badge--utilities">{{ tx.category }}</span>
+                                {% elif tx.category == "Entertainment" %}
+                                <span class="badge badge--entertainment">{{ tx.category }}</span>
+                                {% else %}
+                                <span class="badge badge--other">{{ tx.category }}</span>
+                                {% endif %}
+                            </td>
+                            <td class="tx-amount">{{ tx.amount }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+
+            {# -------------------------------------------------------- #}
+            {# Section 4 — Category breakdown #}
+            {# -------------------------------------------------------- #}
+            <section class="profile-section" aria-labelledby="cat-heading">
+                <h2 class="section-title" id="cat-heading">Spending by Category</h2>
+                <div class="cat-list" id="category-breakdown">
+                    {% for cat in categories %}
+                    <div class="cat-row">
+                        <span class="cat-name">{{ cat.name }}</span>
+                        <div class="cat-bar-track" role="progressbar" aria-valuenow="{{ cat.percent }}"
+                            aria-valuemin="0" aria-valuemax="100" aria-label="{{ cat.name }}: {{ cat.percent }}%">
+                            {# width is the only inline style — it is dynamic data, not a colour #}
+                            {% if cat.name == "Food & Dining" %}
+                            <div class="cat-bar-fill cat-bar-fill--food" style="width: {{ cat.percent }}%"></div>
+                            {% elif cat.name == "Shopping" %}
+                            <div class="cat-bar-fill cat-bar-fill--shopping" style="width: {{ cat.percent }}%"></div>
+                            {% elif cat.name == "Transport" %}
+                            <div class="cat-bar-fill cat-bar-fill--transport" style="width: {{ cat.percent }}%"></div>
+                            {% elif cat.name == "Utilities" %}
+                            <div class="cat-bar-fill cat-bar-fill--utilities" style="width: {{ cat.percent }}%"></div>
+                            {% elif cat.name == "Entertainment" %}
+                            <div class="cat-bar-fill cat-bar-fill--entertainment" style="width: {{ cat.percent }}%">
+                            </div>
+                            {% else %}
+                            <div class="cat-bar-fill cat-bar-fill--other" style="width: {{ cat.percent }}%"></div>
+                            {% endif %}
+                        </div>
+                        <span class="cat-amount">{{ cat.amount }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+        </div>{# end .profile-main #}
+    </div>{# end .profile-layout #}
+</div>{# end .profile-page #}
+{% endblock %}

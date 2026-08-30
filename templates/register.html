@@ -13,11 +13,13 @@
         </div>
 
         <div class="auth-card">
-            {% if error %}
-            <div class="auth-error">{{ error }}</div>
-            {% endif %}
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+            <div class="auth-error">{{ message }}</div>
+            {% endfor %}
+            {% endwith %}
 
-            <form method="POST" action="/register">
+            <form method="POST" action="{{ url_for('register') }}">
                 <div class="form-group">
                     <label for="name">Full name</label>
                     <input type="text" id="name" name="name" class="form-input" placeholder="Ajay Shrivastav" required
@@ -32,6 +34,11 @@
                     <label for="password">Password</label>
                     <input type="password" id="password" name="password" class="form-input"
                         placeholder="Min. 8 characters" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirm_password">Confirm password</label>
+                    <input type="password" id="confirm_password" name="confirm_password"
+                        class="form-input" placeholder="Repeat your password" required>
                 </div>
                 <button type="submit" class="btn-submit">Create account</button>
             </form>

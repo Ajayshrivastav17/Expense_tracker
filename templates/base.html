@@ -19,8 +19,10 @@
                 <span class="brand-name">Spendly</span>
             </a>
             <div class="nav-links">
+                {% block nav_links %}
                 <a href="{{ url_for('login') }}">Sign in</a>
                 <a href="{{ url_for('register') }}" class="nav-cta">Get started</a>
+                {% endblock %}
             </div>
         </div>
     </nav>
